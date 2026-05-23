@@ -1,0 +1,3 @@
+## 2024-05-23 - Pandas DataFrame iteration overhead
+**Learning:** Iterating through a Pandas DataFrame row by row using `iterrows()` is known to be inefficient, especially for transformations that can be vectorized. In `apply_diff` from `03_FEATURE_ENGINEERING_v3.ipynb`, `iterrows()` is used to conditionally apply `diff()`. Since multiple columns might need differencing, this can be significantly optimized by applying the `.diff()` operation simultaneously across all target columns rather than in a Python loop.
+**Action:** When finding conditional operations applied per row from a metadata DataFrame to a target DataFrame, check if the operations can be aggregated and applied as a vectorized operation (e.g. `df[cols] = df[cols].diff()`).
