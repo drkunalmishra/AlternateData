@@ -1,0 +1,4 @@
+## 2024-05-24 - Hardcoded API Key Check Exposure
+**Vulnerability:** A hardcoded, likely live, FRED API key ('10602e72ca70e4712235c4007cf7b072') was discovered in the `Code/00_SETUP.ipynb` file. It was used in a conditional statement checking if the default key hadn't been changed by the user: `if CONFIG['FRED_API_KEY'] == '10602e72ca70e4712235c4007cf7b072':`.
+**Learning:** Developers sometimes accidentally expose their own credentials by using them as the "default" value in scripts they share, instead of using a clear placeholder like `YOUR_KEY_HERE`. Even if just used for a "did the user update this" check, any key literal in code gets committed and exposed.
+**Prevention:** Always use explicit placeholder strings (e.g., `'YOUR_KEY_HERE'`, `<INSERT_API_KEY_HERE>`) for secrets in template/setup scripts. When checking if a user has provided a value, check against the placeholder, never against a real development or personal key.
