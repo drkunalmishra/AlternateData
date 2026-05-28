@@ -1,0 +1,4 @@
+## 2024-05-24 - [Remove Hardcoded API Key]
+**Vulnerability:** Found a hardcoded FRED API key (`10602e72ca70e4712235c4007cf7b072`) embedded in a condition in `Code/00_SETUP.ipynb`. This is a critical security vulnerability as the repository is exposed, meaning anyone can abuse this API key and consume the account's rate limits.
+**Learning:** Hardcoded credentials even when used inside conditions for "if user has not set key" or fallback logic will be exposed to attackers if committed. Sometimes authors use their own key as a fallback and forget to remove it, leading to a leaked secret.
+**Prevention:** Always use environment variables for sensitive credentials (like `os.getenv('FRED_API_KEY')` or `import.meta.env`). Do not include any default hardcoded keys inside code paths. Use empty strings or explicitly check if the key is equal to `"YOUR_KEY_HERE"` as a placeholder.
