@@ -1,0 +1,4 @@
+## 2024-05-24 - [Fix Hardcoded FRED API Key]
+**Vulnerability:** A hardcoded, live FRED API key was exposed in `Code/00_SETUP.ipynb` in plain text logic (`if CONFIG['FRED_API_KEY'] == '10602e72ca70e4712235c4007cf7b072':`) and in a default config string.
+**Learning:** Hardcoding credentials in Jupyter notebooks is an easy mistake to make, especially when setting up data acquisition pipelines for quantitative research. The key could easily be leaked when pushing the notebooks to a public repository, enabling unauthorized access to the data source.
+**Prevention:** Avoid hardcoding secrets within source code or default configuration dictionaries. Use environment variables (e.g., `os.environ.get()`), dedicated `.env` files with a package like `python-dotenv`, or secure vault services to load sensitive credentials dynamically. Also use safe placeholders like `YOUR_KEY_HERE` for templates.
