@@ -1,0 +1,4 @@
+## 2025-02-14 - Hardcoded FRED API Key Removal
+**Vulnerability:** A hardcoded API key (`10602e72ca70e4712235c4007cf7b072`) was found in the notebook `Code/00_SETUP.ipynb`. The key was used in an `if` check that reminds the user to set their API key if they haven't.
+**Learning:** Hardcoding API keys, even for sample checks, can result in actual valid keys being leaked if a user commits their own key or if the sample key is real. In Jupyter notebooks, raw JSON string replacements preserve the exact formatting of the notebook without creating large diffs.
+**Prevention:** Always use environment variables or prompt the user for input rather than hardcoding credentials directly into the source code. For notebooks, replacing secrets with placeholder values like `YOUR_KEY_HERE` prevents accidental commits of real keys.
