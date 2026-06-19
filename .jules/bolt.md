@@ -1,0 +1,1 @@
+## 2026-06-19 - Found missing n_jobs=-1 in XGBoost model instances\n**Learning:** Models like XGBoost restrict processing to a single core in this environment by default unless explicitly configured otherwise via the `n_jobs` parameter.\n**Action:** Add `n_jobs=-1` to all `xgb.XGBClassifier` and `XGBRegressor` instances.
