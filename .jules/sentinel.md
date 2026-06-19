@@ -1,0 +1,4 @@
+## 2024-06-19 - Removed hardcoded FRED API Key
+**Vulnerability:** A hardcoded FRED API key (`10602e72ca70e4712235c4007cf7b072`) was found in `Code/00_SETUP.ipynb` inside a verification block.
+**Learning:** Hardcoded credentials should never be committed to source code as they can easily be extracted and misused by unauthorized users, leading to quota exhaustion or data breaches.
+**Prevention:** Always use environment variables or local configuration files to manage secrets. Validate presence of a key using an expected placeholder (e.g., `YOUR_KEY_HERE` or empty strings) instead of verifying against the actual key value.
