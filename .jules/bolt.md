@@ -1,0 +1,3 @@
+## 2024-05-15 - Missing Parallel Processing for Scikit-Learn/XGBoost Models
+**Learning:** The models (LogisticRegression, RandomForestClassifier, XGBClassifier) across the quantitative research notebooks currently run sequentially or with default single-threaded settings because `n_jobs=-1` is not consistently set. This acts as a significant performance bottleneck during iterative cross-validation and walk-forward evaluations.
+**Action:** Always explicitly append `n_jobs=-1` to the hyperparameters of Scikit-Learn and XGBoost initializations to utilize all available CPU cores when training across Jupyter notebooks.
