@@ -1,0 +1,3 @@
+## 2024-05-24 - Enable Multiprocessing for Tree Models in Scikit-Learn/XGBoost
+**Learning:** The machine learning models in this quantitative trading strategy (XGBoost, Random Forest) didn't explicitly set multiprocessing parameters (`n_jobs`). The default execution behavior restricts them to a single thread. Note that `LogisticRegression` using `solver='liblinear'` does not support the `n_jobs` parameter.
+**Action:** Always verify tree models (XGBClassifier, RandomForestClassifier) use `n_jobs=-1` to utilize all available CPU cores during model training to significantly reduce execution time.
